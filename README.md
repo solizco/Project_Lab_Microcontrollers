@@ -107,9 +107,9 @@ A failed re-home after a drop no longer ends the game. Removing the second board
 | `archive/esp32_face_player_test/` | 1 | ESP32 experiment playing face clips from LittleFS flash (packed MJPEG clips; per-file opens cost about 60 ms each). |
 | `pi/src/`, `pi/tests/` | 2 → **4** | C++ Game Brain, written for the Pi Zero and carried through to the final Pi 4: AI (`ai.*`), rules and difficulty (`game.*`), state machine (`brain.*`), UART link plus a simulated gantry (`link.*`), framebuffer graphics (`gfx.*`), faces (`faces.*`), stats and settings. The Pi 4 files are `motion.*` (the gantry, moved from the ESP32), `pi_hal.*` (GPIO and hardware PWM) and `pins.*` (reads `pins.conf`). Tests cover the AI, link, state machine, gantry, PWM and UI. See [`pi/README.md`](pi/README.md). |
 | `pi/Makefile`, `pi/tools/` | 2 → **4** | `make && make test` on a laptop. `tools/build_pi.sh pi64` cross-compiles the Pi 4/5 binaries (and with no argument, the Pi Zero ones) using Zig. `install_autostart.sh` starts the game at boot. |
-| `pi/motion_controller/` | 2–3 | A copy of the motion-only ESP32 firmware kept alongside the Pi source: breadboard wiring, different servo defaults (90 / 60 / 75 / 120 / 105 / 250), and a `host_test/` harness that runs it on a PC. |
-| `roger/gifs/`, `roger/faces/` | 2–4 | R.O.G.E.R.'s face animations: the source GIFs and the converted `.face` files the game plays. |
-| `roger/gifface.py`, `roger/convert_gifs.py`, `roger/convert.bat` | 2–4 | Face tooling: preview and adjust each GIF's framing and speed, then convert the GIFs to `.face` files on a laptop. |
+| `pi/motion_controller/` | 2-3 | A copy of the motion-only ESP32 firmware kept alongside the Pi source: breadboard wiring, different servo defaults (90 / 60 / 75 / 120 / 105 / 250), and a `host_test/` harness that runs it on a PC. |
+| `roger/gifs/`, `roger/faces/` | 2-4 | R.O.G.E.R.'s face animations: the source GIFs and the converted `.face` files the game plays. |
+| `roger/gifface.py`, `roger/convert_gifs.py`, `roger/convert.bat` | 2-4 | Face tooling: preview and adjust each GIF's framing and speed, then convert the GIFs to `.face` files on a laptop. |
 | `roger/connect4.py` | 2 | Early Python/pygame prototype of the menu and statistics screens, later rebuilt in C++. |
 | `roger/c4/` | **4** (also 3) | **The final build:** 64-bit binaries for the Pi 4 (and Pi 5), built Nov 21. Start it with `--gpio` (Pi 4 runs everything, the final setup) or `--serial` (with the ESP32 Motion Controller, Design 3). Includes the autostart installer, the `test_motion` and `test_pwm` hardware tests, and `README.txt`, the full setup and troubleshooting guide. The Pi-5-only build from Design 3 is in the git history (commit `3b10e3d`). |
 | `roger/pins.conf` | 4 | GPIO wiring for the Pi 4, plus gantry, servo, homing and button tuning. Read at start-up. |
@@ -121,9 +121,9 @@ A failed re-home after a drop no longer ends the game. Removing the second board
 
 ---
 
-## Board-to-board protocol (Designs 1–3)
+## Board-to-board protocol (Designs 1-3)
 
-The link runs over UART at 115200 baud. Each message is one frame: `[0xAA][CMD][LEN][payload, 0–4 bytes][XOR checksum][END]`. The fixed start byte lets the receiver resynchronize after noise.
+The link runs over UART at 115200 baud. Each message is one frame: `[0xAA][CMD][LEN][payload, 0-4 bytes][XOR checksum][END]`. The fixed start byte lets the receiver resynchronize after noise.
 
 | Direction | Commands |
 |---|---|
