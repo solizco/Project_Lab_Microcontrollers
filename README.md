@@ -16,7 +16,9 @@ The hardware changed four times during the semester. This README explains each d
   |---|---|---|
   | Noob | 2 ply | plays a random legal move 25% of the time |
   | Pro | 8 ply | full alpha-beta search, no randomness |
-  | Hacker | 10 ply | iterative deepening and a transposition table; effectively unbeatable |
+  | Hacker | 10 ply | full alpha-beta search; always opens in the center column |
+
+  All three run the same bitboard alpha-beta search (`pi/src/ai.cpp`) with a positional heuristic and move ordering that tries wins first. The design and tuning are explained step by step in the [Python prototype notebook](ai_prototype/minimax_test_suite.ipynb).
 
 - **Physical play:** a NEMA 17 stepper on a gantry (salvaged from an Ender 3 V3) moves to the chosen column, and a servo pushes a red or black piece from its silo into the hopper. After every drop, the gantry re-homes on a limit switch so position error never builds up.
 - **Face reactions:** R.O.G.E.R.'s face idles during your turn, reacts to good and bad moves, and plays a win or loss animation at the end.
@@ -100,7 +102,7 @@ A failed re-home after a drop no longer ends the game. Removing the second board
 
 | Path | Design | What it is |
 |---|---|---|
-| `ai_prototype/minimax_test_suite.ipynb` | all | Python prototype of the bot: game class, minimax search, heuristic tuning, benchmarks and a human-vs-AI playtest. The C++ search in every design is based on it. |
+| `ai_prototype/minimax_test_suite.ipynb` | all | Python prototype of the bot, with an explanation for every section: game framework, minimax, alpha-beta and depth-limited search, the Connect Four heuristic and move ordering, correctness tests, benchmarks (alpha-beta visits about 4% of minimax's nodes on Tic-Tac-Toe), a human-vs-AI playtest, and a Python-to-C++ comparison. The C++ search in every design is based on it. |
 | `archive/esp32_game_brain/` | 1 | PlatformIO project for the ESP32 Game Brain: bitboard board (`board.h`), minimax (`minimax.h`), difficulty presets, ST7789 display and the UART protocol. Retired when the Pi Zero took over. |
 | `archive/esp32_face_player_test/` | 1 | ESP32 experiment playing face clips from LittleFS flash (packed MJPEG clips; per-file opens cost about 60 ms each). |
 | `pi/src/`, `pi/tests/` | 2 → **4** | C++ Game Brain, written for the Pi Zero and carried through to the final Pi 4: AI (`ai.*`), rules and difficulty (`game.*`), state machine (`brain.*`), UART link plus a simulated gantry (`link.*`), framebuffer graphics (`gfx.*`), faces (`faces.*`), stats and settings. The Pi 4 files are `motion.*` (the gantry, moved from the ESP32), `pi_hal.*` (GPIO and hardware PWM) and `pins.*` (reads `pins.conf`). Tests cover the AI, link, state machine, gantry, PWM and UI. See [`pi/README.md`](pi/README.md). |
