@@ -1,4 +1,4 @@
-# R.O.G.E.R. — Connect Four Robot
+# R.O.G.E.R. - Connect Four Robot
 
 **ECE 3332 Microcontroller Project Lab · Texas Tech University · Fall 2026**
 
